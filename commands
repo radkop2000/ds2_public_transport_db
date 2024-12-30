@@ -1,0 +1,9 @@
+install cassandra
+    brew install cassandra
+
+turn on cassandra
+    cassandra -f
+    
+check if cassandra is running
+    cqlsh
+

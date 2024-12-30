@@ -1,0 +1,51 @@
+###
+# Users must be able to create accounts
+POST http://localhost:5000/postgresql/create_user
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "securepassword",
+  "name": "John",
+  "surname": "Doe"
+}
+
+###
+# Users should be able to view their travel history and active tickets.
+
+
+###
+# Users must be able to search for available routes
+
+
+###
+# Users must be able to activate a ticket
+
+
+###
+# Users should be able to add tickets
+
+
+###
+# Users must be able to view the real-time location of buses
+
+
+###
+# The system should provide real-time updates on ticket validity
+
+
+###
+# The system should update ticket status in real time after validation
+
+
+###
+# Users should be able to view available routes, stops, and schedules
+
+
+###
+# Users should be able to view their complete ticket purchase history
+
+
+###
+# The system should save logs of user activity and bus activity
+
