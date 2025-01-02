@@ -22,6 +22,11 @@ def postgresql_create_user():
 
 
 # Redis
+@app.route('/postgresql/get_active_tickets', methods=['GET'])
+def get_active_tickets():
+    user_id = request.args.get('user_id', type=int)
+    tickets = sm.get('redis').get_active_tickets(user_id)
+    return jsonify({"user_id": user_id, "tickets": tickets})
 
 # Cassandra
 @app.route('/cassandra/get_user', methods=['GET'])

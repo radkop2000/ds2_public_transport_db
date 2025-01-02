@@ -20,7 +20,13 @@ Content-Type: application/json
 
 ###
 # Users must be able to activate a ticket
+POST http://localhost:5000/postgresql/activate_ticket
+Content-Type: application/json
 
+{
+  "user_id": 1,
+  "ticket_id": 1
+}
 
 ###
 # Users should be able to add tickets
@@ -28,10 +34,17 @@ Content-Type: application/json
 
 ###
 # Users must be able to view the real-time location of buses
+GET http://localhost:5000/postgresql/get_nearby_buses
+Content-Type: application/json
 
+{
+  "longitude": 20.5,
+  "latitude": 20.5
+}
 
 ###
 # The system should provide real-time updates on ticket validity
+GET http://localhost:5000/postgresql/get_active_tickets?user_id=1
 
 
 ###
