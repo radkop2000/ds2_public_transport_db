@@ -15,7 +15,8 @@ class ServiceManager:
                          "redis": RedisService(),
                          "cassandra": CassandraService(),
                          "mongodb": MongoDBService(),
-                         "neo4j": Neo4jService()}
+                         "neo4j": Neo4jService()
+                         }
         print(f"Initialization took {round(time.time() - start, 2)}s\n")
         atexit.register(self.cleanup)
 

@@ -86,7 +86,29 @@ def mongodb_get_ticket_history():
     return jsonify({"user_id": user_id, "tickets": tickets})
 
 # Neo4j
+@app.route('/neo4j/get_all_stops', methods=['GET'])
+def neo4j_get_all_stops():
+    stops = sm.get('neo4j').get_all_stops()
+    return jsonify({"stops": stops})
 
+@app.route('/neo4j/get_all_routes', methods=['GET'])
+def neo4j_get_all_routes():
+    routes = sm.get('neo4j').get_all_routes()
+    return jsonify({"routes": routes})
+
+@app.route('/neo4j/get_route_schedule', methods=['GET'])
+def neo4j_get_route_schedule():
+    route_id = request.args.get('route_id', type=str)
+    schedule = sm.get('neo4j').get_route_schedule(route_id)
+    return jsonify({"route_id": route_id, "schedule": schedule})
+
+@app.route('/neo4j/find_route_between_stops', methods=['GET'])
+def neo4j_find_route_between_stops():
+    data = request.get_json()
+    start_stop_id = data.get('start')
+    end_stop_id = data.get('end')
+    route = sm.get('neo4j').find_route_between_stops(start_stop_id, end_stop_id)
+    return jsonify(route)
 
 if __name__ == '__main__':
     app.run(debug=False)

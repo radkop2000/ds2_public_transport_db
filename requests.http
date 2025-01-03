@@ -16,7 +16,13 @@ Content-Type: application/json
 
 ###
 # Users must be able to search for available routes
+GET http://localhost:5000/neo4j/find_route_between_stops
+Content-Type: application/json
 
+{
+  "start": 1,
+  "end": 3
+}
 
 ###
 # Users must be able to activate a ticket
@@ -61,7 +67,11 @@ GET http://localhost:5000/redis/get_active_tickets?user_id=1
 
 ###
 # Users should be able to view available routes, stops, and schedules
-
+GET http://localhost:5000/neo4j/get_all_routes
+###
+GET http://localhost:5000/neo4j/get_all_stops
+###
+GET http://localhost:5000/neo4j/get_route_schedule?route_id=R001
 
 ###
 # Users should be able to view their complete ticket purchase history
