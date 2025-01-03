@@ -7,3 +7,5 @@ turn on cassandra
 check if cassandra is running
     cqlsh
 
+#ssh tunnel from server to local (VPN needs to be on)
+ssh -L 6450:127.0.0.1:6450 f24_pucekrad@nosql.felk.cvut.cz
