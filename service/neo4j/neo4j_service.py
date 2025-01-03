@@ -19,11 +19,11 @@ class Neo4jService(Service):
 
     def clear_database(self) -> None:
         # Delete all nodes and relationships in the database
-        query = """
-        MATCH (n)
-        DETACH DELETE n
-        """
-        self.session.run(query)
+        # query = """
+        # MATCH (n)
+        # DETACH DELETE n
+        # """
+        # self.session.run(query)
         pass
 
     def init_data(self) -> None:

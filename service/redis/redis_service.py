@@ -25,8 +25,8 @@ class RedisService(Service):
         pass
 
     def init_data(self) -> None:
-        self.add_ticket(1, 101, 60)
-        self.add_ticket(1, 102, 120)
+        self.activate_ticket(1, 101, 60)
+        self.activate_ticket(2, 102, 120)
         self.update_bus_location(1, 20.0, 20.0)
 
     # TODO: cache calls from postgres
@@ -39,15 +39,21 @@ class RedisService(Service):
     # Function for retrieving bus location: GEOPOS
     def get_bus_location(self, bus_id: int) -> tuple:
         bus_location = self.r.geopos('bus_locations', bus_id)
-        return bus_location[0].decode('utf-8'), bus_location[1].decode('utf-8')
+        return bus_location[0]
 
     # Function for retrieving nearby buses: GEOSEARCH
     def get_nearby_buses(self, latitude: float, longitude: float, radius_km: float) -> list:
-        nearby_buses = self.r.geosearch('bus_locations', longitude, latitude, radius=radius_km, unit='km')
+        nearby_buses = self.r.geosearch(
+            name='bus_locations',
+            longitude=longitude,
+            latitude=latitude,
+            radius=radius_km,
+            unit='km'
+        )
         return [bus.decode('utf-8') for bus in nearby_buses]
 
     # Function to add a ticket: SET, LPUSH
-    def add_ticket(self, user_id, ticket_id, duration_in_seconds) -> None:
+    def activate_ticket(self, user_id, ticket_id, duration_in_seconds) -> None:
         ticket_key = f"user:{user_id}:ticket:{ticket_id}"
         self.r.set(ticket_key, "active", ex=duration_in_seconds)
         self.r.lpush(f"user:{user_id}:active_tickets", ticket_id)

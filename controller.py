@@ -1,6 +1,7 @@
 import traceback
 
 from flask import Flask, request, jsonify
+from sox.file_info import duration
 
 from service_manager import ServiceManager
 
@@ -22,11 +23,35 @@ def postgresql_create_user():
 
 
 # Redis
-@app.route('/postgresql/get_active_tickets', methods=['GET'])
+@app.route('/redis/get_active_tickets', methods=['GET'])
 def get_active_tickets():
     user_id = request.args.get('user_id', type=int)
     tickets = sm.get('redis').get_active_tickets(user_id)
     return jsonify({"user_id": user_id, "tickets": tickets})
+
+@app.route('/redis/get_nearby_buses', methods=['GET'])
+def get_nearby_buses():
+    data = request.get_json()
+    latitude = data.get('latitude')
+    longitude = data.get('longitude')
+    radius = data.get('radius')
+    buses = sm.get('redis').get_nearby_buses(latitude, longitude, radius)
+    return jsonify({"buses": buses})
+
+@app.route('/redis/get_bus_location', methods=['GET'])
+def get_bus_location():
+    bus_id = request.args.get('bus_id', type=int)
+    location = sm.get('redis').get_bus_location(bus_id)
+    return jsonify({"bus_id": bus_id, "location": location})
+
+@app.route('/redis/update_bus_location', methods=['POST'])
+def update_bus_location():
+    data = request.get_json()
+    bus_id = data.get('bus_id')
+    latitude = data.get('latitude')
+    longitude = data.get('longitude')
+    sm.get('redis').update_bus_location(bus_id, latitude, longitude)
+    return jsonify({"bus_id": bus_id, "latitude": latitude, "longitude": longitude})
 
 # Cassandra
 @app.route('/cassandra/get_user', methods=['GET'])
@@ -36,6 +61,29 @@ def cassandra_get_user():
     return jsonify({"user": sm.get('cassandra').get_user_by("user_id", _id)})
 
 # MongoDB
+@app.route('/mongodb/add_ticket', methods=['POST'])
+def mongodb_add_ticket():
+    data = request.get_json()
+    userid = data.get('user_id')
+    duration = data.get('duration')
+    ticket_id = sm.get('mongodb').add_ticket(userid, duration)
+    return jsonify({"ticket_id": ticket_id})
+
+@app.route('/mongodb/activate_ticket', methods=['POST'])
+def mongodb_activate_ticket():
+    ticket_id = request.args.get('ticket_id', type=int)
+    user_id, duration = sm.get('mongodb').activate_ticket(ticket_id)
+    sm.get('redis').activate_ticket(user_id, ticket_id, duration)
+    return jsonify({"user_id": user_id, "ticket_id": ticket_id, "duration": duration})
+
+@app.route('/mongodb/get_ticket_history', methods=['GET'])
+def mongodb_get_ticket_history():
+    user_id = request.args.get('user_id', type=int)
+    tickets_cursor = sm.get('mongodb').get_user_tickets(user_id)
+    tickets = [
+        {**ticket, "ticket_id": int(ticket["ticket_id"])} for ticket in tickets_cursor
+    ]
+    return jsonify({"user_id": user_id, "tickets": tickets})
 
 # Neo4j
 

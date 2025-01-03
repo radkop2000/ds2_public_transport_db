@@ -11,7 +11,7 @@ Content-Type: application/json
 }
 
 ###
-# Users should be able to view their travel history and active tickets.
+# Users should be able to view their travel history.
 
 
 ###
@@ -20,35 +20,43 @@ Content-Type: application/json
 
 ###
 # Users must be able to activate a ticket
-POST http://localhost:5000/postgresql/activate_ticket
+POST http://localhost:5000/mongodb/activate_ticket?ticket_id=1
+
+###
+# Users should be able to add tickets
+POST http://localhost:5000/mongodb/add_ticket
 Content-Type: application/json
 
 {
   "user_id": 1,
-  "ticket_id": 1
+  "duration": 60
 }
-
-###
-# Users should be able to add tickets
-
 
 ###
 # Users must be able to view the real-time location of buses
-GET http://localhost:5000/postgresql/get_nearby_buses
+GET http://localhost:5000/redis/get_nearby_buses
 Content-Type: application/json
 
 {
-  "longitude": 20.5,
-  "latitude": 20.5
+  "longitude": 20.0001,
+  "latitude": 20.0001,
+  "radius": 2
 }
+###
+POST http://localhost:5000/redis/update_bus_location
+Content-Type: application/json
+
+{
+  "longitude": 25.0,
+  "latitude": 25.0,
+  "bus_id": 1
+}
+###
+GET http://localhost:5000/redis/get_bus_location?bus_id=1
 
 ###
 # The system should provide real-time updates on ticket validity
-GET http://localhost:5000/postgresql/get_active_tickets?user_id=1
-
-
-###
-# The system should update ticket status in real time after validation
+GET http://localhost:5000/redis/get_active_tickets?user_id=1
 
 
 ###
@@ -57,6 +65,7 @@ GET http://localhost:5000/postgresql/get_active_tickets?user_id=1
 
 ###
 # Users should be able to view their complete ticket purchase history
+GET http://localhost:5000/mongodb/get_ticket_history?user_id=1
 
 
 ###

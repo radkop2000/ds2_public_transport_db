@@ -13,7 +13,7 @@ class ServiceManager:
         start = time.time()
         self.services = {"postgresql": PostgreSQLService(),
                          "redis": RedisService(),
-                         # "cassandra": CassandraService(),
+                         "cassandra": CassandraService(),
                          "mongodb": MongoDBService(),
                          "neo4j": Neo4jService()}
         print(f"Initialization took {round(time.time() - start, 2)}s\n")
