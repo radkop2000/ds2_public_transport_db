@@ -12,7 +12,7 @@ Content-Type: application/json
 
 ###
 # Users should be able to view their travel history.
-
+GET http://localhost:5000/cassandra/travel_history?user_id=1
 
 ###
 # Users must be able to search for available routes
@@ -80,4 +80,28 @@ GET http://localhost:5000/mongodb/get_ticket_history?user_id=1
 
 ###
 # The system should save logs of user activity and bus activity
+POST http://localhost:5000/cassandra/save_user_activity
+Content-Type: application/json
 
+{
+  "log_id": 1,
+  "user_id": 123,
+  "session_id": 456,
+  "actions": ["login", "book_ticket"],
+  "preferences": {"seat_preference": 1.0},
+  "error_logs": ["timeout_error"],
+  "user_details": ["John Doe", "VIP", "2025-01-01T00:00:00"]
+}
+###
+POST http://localhost:5000/cassandra/save_bus_activity
+Content-Type: application/json
+
+{
+  "log_id": 1,
+  "bus_id": 42,
+  "route_id": 101,
+  "stops_visited": ["Stop A", "Stop B", "Stop C"],
+  "fare_info": {"adult": 2.5, "child": 1.5},
+  "maintenance_schedule": ["2025-01-15", "2025-02-15"],
+  "driver_details": ["John Smith", "Senior Driver", "2025-01-01T08:00:00"]
+}

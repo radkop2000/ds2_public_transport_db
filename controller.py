@@ -60,6 +60,53 @@ def cassandra_get_user():
     _id = data.get('id')
     return jsonify({"user": sm.get('cassandra').get_user_by("user_id", _id)})
 
+
+@app.route('/cassandra/travel_history', methods=['GET'])
+def cassandra_get_travel_history():
+    user_id = request.args.get('user_id')
+
+    travel_history = sm.get('cassandra').get_travel_history(int(user_id))
+
+    return jsonify({"user_id": user_id, "travel_history": travel_history}), 200
+
+
+@app.route('/cassandra/save_user_activity', methods=['POST'])
+def save_user_activity_log():
+    data = request.get_json()
+
+    try:
+        sm.get('cassandra').save_user_activity_log(
+            log_id=data['log_id'],
+            user_id=data['user_id'],
+            session_id=data['session_id'],
+            actions=data.get('actions', []),
+            preferences=data.get('preferences', {}),
+            error_logs=set(data.get('error_logs', [])),
+            user_details=data['user_details']
+        )
+        return jsonify({"message": "User activity log saved successfully"}), 201
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+@app.route('/cassandra/save_bus_activity', methods=['POST'])
+def save_bus_activity_log():
+    data = request.get_json()
+
+    try:
+        sm.get('cassandra').save_bus_activity_log(
+            log_id=data['log_id'],
+            bus_id=data['bus_id'],
+            route_id=data['route_id'],
+            stops_visited=data.get('stops_visited', []),
+            fare_info=data.get('fare_info', {}),
+            maintenance_schedule=set(data.get('maintenance_schedule', [])),
+            driver_details=data['driver_details']
+        )
+        return jsonify({"message": "Bus activity log saved successfully"}), 201
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
 # MongoDB
 @app.route('/mongodb/add_ticket', methods=['POST'])
 def mongodb_add_ticket():
